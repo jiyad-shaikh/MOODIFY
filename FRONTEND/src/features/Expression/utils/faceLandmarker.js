@@ -4,7 +4,7 @@
       DrawingUtils,
     } from "@mediapipe/tasks-vision";
 
-    export async function initialize( videoRef, canvasRef, animationRef, latestBlendshapesRef, setLoading, streamRef) {
+    export async function initialize( videoRef, canvasRef, animationRef, latestBlendshapesRef, setLoading, streamRef, showLandmarks ) {
       try {
         // -----------------------------
         // Start Camera
@@ -67,23 +67,20 @@
           // -----------------------------
           // Draw Landmarks
           // -----------------------------
-          if (result.faceLandmarks.length > 0) {
+          if (showLandmarks && result.faceLandmarks.length > 0) {
             for (const landmarks of result.faceLandmarks) {
-              drawingUtils.drawConnectors(
+                drawingUtils.drawConnectors(
                 landmarks,
                 FaceLandmarker.FACE_LANDMARKS_TESSELATION,
-                {
-                  color: "#00FF00",
-                  lineWidth: 1,
-                }
-              );
+                { color: "#00FF00", lineWidth: 1 }
+                );
 
-              drawingUtils.drawLandmarks(landmarks, {
+                drawingUtils.drawLandmarks(landmarks, {
                 color: "#FF0000",
                 radius: 1,
-              });
+                });
             }
-          }
+        }
 
           // -----------------------------
           // Store Blendshapes ONLY
@@ -99,7 +96,7 @@
         }
 
         detect();
-        
+
       } catch (err) {
         console.error(err);
       }

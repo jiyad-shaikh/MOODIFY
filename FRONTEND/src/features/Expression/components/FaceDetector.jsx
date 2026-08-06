@@ -8,13 +8,15 @@ export default function FaceDetector() {
   const animationRef = useRef(null);
   const latestBlendshapesRef = useRef(null);
   const streamRef = useRef(null);
+  
 
 
   const [loading, setLoading] = useState(true);
   const [expression, setExpression] = useState("Click 'Detect Emotion'");
+  const [showLandmarks, setShowLandmarks] = useState(false);
 
   useEffect(() => {
-    initialize(videoRef, canvasRef, animationRef, latestBlendshapesRef, setLoading, streamRef);
+    initialize(videoRef, canvasRef, animationRef, latestBlendshapesRef, setLoading, streamRef, showLandmarks);
 
 
     return () => {
