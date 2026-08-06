@@ -1,11 +1,10 @@
 import React from 'react'
-
-import FaceDetector from "../component/FaceDetector";
+import FaceDetector from '../components/FaceDetector'
 
 const ExpressionPage = () => {
   return (
     <div>
-      <h1>Moodify</h1>
+      <h1>Expression Page</h1>
       <FaceDetector />
     </div>
   )
