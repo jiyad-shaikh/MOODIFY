@@ -16,8 +16,12 @@ const Register = () => {
 
   async function handleSubmit(e) {
     e.preventDefault();
-    await handleRegister({email, username, password});
-    navigate('/login');
+    try{
+      await handleRegister({email, username, password});
+      navigate('/login');
+    }catch(error){
+      console.log("REGISTER ERROR:", error.response?.data );
+    }
   }
 
 
