@@ -1,7 +1,7 @@
 const mongoose = require("mongoose");
 
 const userSchema = new mongoose.Schema({
-    Username: {
+    username: {
         type: String,
         required: [true, "Username is required"],
         unique: [true, "Username is already in use"]
@@ -11,7 +11,7 @@ const userSchema = new mongoose.Schema({
         required: [true, "Email is required"],
         unique: [true, "Email is already in use"]
     },
-    Password: {
+    password: {
         type: String,
         required: [true, "Password is required"],
         select: false

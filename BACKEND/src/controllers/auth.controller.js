@@ -6,11 +6,11 @@ const redis = require('../config/cache');
 
 
 const register = async (req, res) => {
-    const { Username, email, Password } = req.body;
+    const { username, email, password } = req.body;
 
     const isUserExist = await userModel.findOne({ 
         $or: [
-            { Username },
+            { username },
             { email }
         ]
     });
@@ -19,17 +19,17 @@ const register = async (req, res) => {
         return res.status(400).json({ message: 'User already exist' });
     }
 
-    const hashedPassword = await bcrypt.hash(Password, 10);
+    const hashedPassword = await bcrypt.hash(password, 10);
 
     const user = await userModel.create({
-        Username,
+        username,
         email,
-        Password: hashedPassword
+        password: hashedPassword
     });
 
     const token = jwt.sign({ 
         id: user._id,
-        username: user.Username 
+        username: user.username 
     }, process.env.JWT_SECRET, { expiresIn: '3d' });
 
     res.cookie('token', token)
@@ -38,27 +38,27 @@ const register = async (req, res) => {
         message: 'User created successfully',
         user: {
             id: user._id,
-            Username: user.Username,
+            username: user.username,
             email: user.email
         }
      });
 };
 
 const login = async (req, res) => {
-    const { email, Username, Password } = req.body;
+    const { email, username, password } = req.body;
 
     const user = await userModel.findOne({ 
         $or: [
-            { Username },
+            { username },
             { email }
         ]
-    }).select('+Password');
+    }).select('+password');
 
     if (!user) {
         return res.status(404).json({ message: 'Invalid credentials' });
     }
 
-    const isPasswordValid = await bcrypt.compare(Password, user.Password);
+    const isPasswordValid = await bcrypt.compare(password, user.password);
 
     if (!isPasswordValid) {
         return res.status(404).json({ message: 'Invalid credentials' });
@@ -66,7 +66,7 @@ const login = async (req, res) => {
 
     const token = jwt.sign({ 
         id: user._id,
-        username: user.Username 
+        username: user.username 
     }, process.env.JWT_SECRET, { expiresIn: '3d' });
 
     res.cookie('token', token)
@@ -75,7 +75,7 @@ const login = async (req, res) => {
         message: 'User logged in successfully',
         user: {
             id: user._id,
-            Username: user.Username,
+            username: user.username,
             email: user.email
         }
      });
@@ -87,7 +87,7 @@ const getMe = async (req,res) => {
         message: 'User fetched successfully',
         user: {
             id: user._id,
-            Username: user.Username,
+            username: user.username,
             email: user.email
         }
      });

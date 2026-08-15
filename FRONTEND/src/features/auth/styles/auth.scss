@@ -1,0 +1,55 @@
+.auth-page{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    background-color: #222;
+       
+    .form-container{
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+      
+        h1{
+            color: white;
+            margin-bottom: 20px;
+        }
+
+        .auth-form{
+
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+
+            input{
+                width: 300px;
+                height: 45px;
+                padding-inline: 15px;
+                border-radius: 5px;
+                border: none;
+                background-color: #333;
+                font-size: 20px;
+                font-weight: bold;
+
+            }
+
+            input::placeholder{
+                color: rgb(234, 223, 223);
+            }
+        }
+
+        p{
+            color: white;
+            margin-top: 20px;
+
+            a{
+                color: #ff0000;
+            }
+        }
+
+    }
+}
