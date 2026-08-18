@@ -1,6 +1,7 @@
 const express = require('express');
 const cookieParser = require('cookie-parser');
 const authRoute = require('./routes/auth.route');
+const songRoute = require('./routes/song.route');
 const cors = require('cors');
 
 const app = express();
@@ -14,5 +15,6 @@ app.use(cors({
 }));
 
 app.use('/api/auth', authRoute);
+app.use('/api/song', songRoute);
 
 module.exports = app;

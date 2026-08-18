@@ -13,13 +13,13 @@ const Login = () => {
 
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
-  const [email, setEmail] = useState('');
+
 
   async function handleSubmit(e) {
       e.preventDefault();
 
       try {
-          await handleLogin({ username, email, password });
+          await handleLogin({ username, password });
           navigate('/');
       } catch (error) {
           console.log("LOGIN ERROR:", error.response?.data);
@@ -39,13 +39,6 @@ const Login = () => {
               placeholder='Enter Username' 
             />
 
-            <input 
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              type="text" 
-              name='email' 
-              placeholder='Enter Email' 
-            />
 
             <input 
                 value={password}

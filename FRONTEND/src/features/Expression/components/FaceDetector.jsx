@@ -72,6 +72,7 @@ export default function FaceDetector() {
         }}
       >
         <button
+          className="primary-btn"
           onClick={() => detectEmotion(latestBlendshapesRef, setExpression)}
           style={{
             padding: "10px 20px",

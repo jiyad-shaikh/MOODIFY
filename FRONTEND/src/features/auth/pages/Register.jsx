@@ -18,7 +18,7 @@ const Register = () => {
     e.preventDefault();
     try{
       await handleRegister({email, username, password});
-      navigate('/login');
+      navigate('/');
     }catch(error){
       console.log("REGISTER ERROR:", error.response?.data );
     }
