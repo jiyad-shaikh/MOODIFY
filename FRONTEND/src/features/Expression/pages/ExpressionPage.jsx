@@ -7,7 +7,7 @@ const ExpressionPage = () => {
   const [detectedMood, setDetectedMood] = useState(null);
 
   return (
-    <div>
+    <div className='expression-page'>
       <FaceDetector onMoodDetected={setDetectedMood} />
       <MoodPlayer detectedMood={detectedMood} />
     </div>
