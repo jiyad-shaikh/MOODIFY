@@ -2,18 +2,20 @@ import { useEffect, useRef, useState } from "react";
 import { initialize } from "../utils/faceLandmarker";
 import { detectEmotion } from "../utils/emotionClassifier";
 
-export default function FaceDetector() {
+export default function FaceDetector({ onMoodDetected }) {
   const videoRef = useRef(null);
   const canvasRef = useRef(null);
   const animationRef = useRef(null);
   const latestBlendshapesRef = useRef(null);
   const streamRef = useRef(null);
+  const lastMoodRef = useRef(null);
   
 
 
   const [loading, setLoading] = useState(true);
-  const [expression, setExpression] = useState("Click 'Detect Emotion'");
+  const [expression, setExpression] = useState({ label: "Click 'Detect Emotion'", mood: null });
   const [showLandmarks, setShowLandmarks] = useState(false);
+  
 
   useEffect(() => {
     initialize(videoRef, canvasRef, animationRef, latestBlendshapesRef, setLoading, streamRef, showLandmarks);
@@ -31,6 +33,17 @@ export default function FaceDetector() {
       }
     };
   }, []);
+
+  const handleDetect = () => {
+  detectEmotion(latestBlendshapesRef, ({ label, mood }) => {
+    setExpression({ label, mood }); // for UI display
+
+    if (mood && mood !== lastMoodRef.current) {
+      lastMoodRef.current = mood;
+      onMoodDetected?.(mood); // clean string like "happy", "sad", etc.
+    }
+  });
+};
 
   return (
     <div
@@ -72,19 +85,19 @@ export default function FaceDetector() {
         }}
       >
         <button
-          className="primary-btn"
-          onClick={() => detectEmotion(latestBlendshapesRef, setExpression)}
-          style={{
-            padding: "10px 20px",
-            fontSize: "18px",
-            cursor: "pointer",
-            marginBottom: "20px",
-          }}
-        >
-          Detect Emotion
-        </button>
+  className="primary-btn"
+  onClick={handleDetect}
+  style={{
+    padding: "10px 20px",
+    fontSize: "18px",
+    cursor: "pointer",
+    marginBottom: "20px",
+  }}
+>
+  Detect Emotion
+</button>
 
-        <h2>{expression}</h2>
+        <h2>{expression.label}</h2>
       </div>
     </div>
   );

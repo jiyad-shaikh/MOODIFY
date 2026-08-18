@@ -1,10 +1,15 @@
-import React from 'react'
+// ExpressionPage.jsx
+import React, { useState } from 'react'
 import FaceDetector from '../components/FaceDetector'
+import MoodPlayer from '../../songs/components/MoodPlayer'
 
 const ExpressionPage = () => {
+  const [detectedMood, setDetectedMood] = useState(null);
+
   return (
     <div>
-      <FaceDetector />
+      <FaceDetector onMoodDetected={setDetectedMood} />
+      <MoodPlayer detectedMood={detectedMood} />
     </div>
   )
 }

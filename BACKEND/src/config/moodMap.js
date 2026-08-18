@@ -4,9 +4,7 @@ const moodToTags = {
   sad: "sad+melancholic",
   angry: "aggressive+intense",
   neutral: "chill+ambient",
-  surprised: "energetic+upbeat",
-  fearful: "dark+ambient",
-  disgusted: "downtempo",
+  surprised: "energetic+upbeat"
 };
 
 module.exports = moodToTags;

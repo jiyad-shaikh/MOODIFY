@@ -1,49 +1,38 @@
-    export function detectEmotion(latestBlendshapesRef, setExpression) {
-    const shapes = latestBlendshapesRef.current;
+export function detectEmotion(latestBlendshapesRef, setExpression) {
+  const shapes = latestBlendshapesRef.current;
 
-    if (!shapes) {
-      setExpression("No Face Detected");
-      return;
-    }
+  if (!shapes) {
+    setExpression({ label: "No Face Detected", mood: null });
+    return;
+  }
 
-    const score = (name) =>
-      shapes.find((s) => s.categoryName === name)?.score ?? 0;
+  const score = (name) =>
+    shapes.find((s) => s.categoryName === name)?.score ?? 0;
 
-    const smile =
-      score("mouthSmileLeft") +
-      score("mouthSmileRight");
+  const smile = score("mouthSmileLeft") + score("mouthSmileRight");
+  const frown = score("mouthFrownLeft") + score("mouthFrownRight");
+  const jaw = score("jawOpen");
+  const browUp = score("browInnerUp");
+  const browDown = score("browDownLeft") + score("browDownRight");
 
-    const frown =
-      score("mouthFrownLeft") +
-      score("mouthFrownRight");
+  let label = "😐 Neutral";
+  let mood = "neutral";
 
-    const jaw = score("jawOpen");
+  if (smile > 0.2) {
+    label = "😊 Happy";
+    mood = "happy";
+  } else if (jaw > 0.2 && browUp > 0.2) {
+    label = "😲 Surprise";
+    mood = "surprised"; // matches your moodToTags key
+  } else if (frown > 0.0001) {
+    label = "😢 Sad";
+    mood = "sad";
+  } else if (browDown > 0.9) {
+    label = "😠 Angry";
+    mood = "angry";
+  }
 
-    const browUp = score("browInnerUp");
+  setExpression({ label, mood });
 
-    const browDown =
-      score("browDownLeft") +
-      score("browDownRight");
-
-    let emotion = "😐 Neutral";
-
-    if (smile > 0.2) {
-      emotion = "😊 Happy";
-    } else if (jaw > 0.2 && browUp > 0.2) {
-      emotion = "😲 Surprise";
-    } else if (frown > 0.0001) {
-      emotion = "😢 Sad";
-    } else if (browDown > 0.9) {
-      emotion = "😠 Angry";
-    }
-
-    setExpression(emotion);
-
-    console.log({
-      smile,
-      frown,
-      jaw,
-      browUp,
-      browDown,
-    });
-  };
+  console.log({ smile, frown, jaw, browUp, browDown });
+}
